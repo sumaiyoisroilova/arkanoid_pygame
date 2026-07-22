@@ -1,27 +1,24 @@
-"""settings.py – static config for in-game variables.
-
-No logic here.
-Feel free to experiment with variables.
-"""
+"""settings.py – Game parameters and variables"""
 
 from pathlib import Path
 
-# --- Paths -------------------------------------------------------------------
-# Relative paths to resolve file names
+# --- Пути -------------------------------------------------------------------
+# Считаются от расположения этого файла, а не от текущей рабочей директории:
+# так игра находит assets/ и levels/ независимо от того, откуда её запустили.
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
 LEVELS_DIR = BASE_DIR / "levels"
 
-# --- Screen, Timer -----------------------------------------------------------
+# --- Экран и таймер -----------------------------------------------------------
 WIDTH, HEIGHT = 800, 600
 FPS = 60
 
-# --- Playing Field -------------------------------------------------------------
+# --- Game Field -------------------------------------------------------------
 BRICK_WIDTH, BRICK_HEIGHT = 60, 20
-TOP_OFFSET = 60  # Top Offset for UI status bar
-FIELD_LEFT = 40  # Left Offset for bricks 
+TOP_OFFSET = 60  # UI Bar height
+FIELD_LEFT = 40  # Left offset for bricks
 
-# Calculation of the playing field rows and cols
+# Game Field size calc
 FIELD_COLS = (WIDTH - 2 * FIELD_LEFT) // BRICK_WIDTH
 FIELD_RIGHT = FIELD_LEFT + FIELD_COLS * BRICK_WIDTH
 
@@ -36,16 +33,16 @@ SLIDE_FACTOR = 0.8
 MAX_BALL_SPEED_X = 8
 
 # --- Bonuses ---------------------------------------------------------------------
-BONUS_PROBABILITY = 0.3  # Chance that destroyed brick will drop a bonus
-BONUS_TYPES = ["extend", "multiball", "laser", "extra_life"]
+BONUS_PROBABILITY = 0.3  
+BONUS_TYPES = ["extend", "multiball", "laser", "extra_life", "shrink", "speed_up", "speed_down"]
 
-# --- Visual Effects -----------------------------------------------------------
-TRAIL_LENGTH = 6  # Ball's Motion Trail Length
-PARTICLE_COUNT = 10  # Particles in brick's burst
-PARTICLE_LIFETIME = (12, 24)  # Min/max frames for the partivle to live
-PARTICLE_SPEED = (1.5, 4.0)  # Min/max parrticle speed
-PARTICLE_GRAVITY = 0.15  # Particle's acceleration
-MAX_PARTICLES = 200  # Max particles number
+# --- Visuals -----------------------------------------------------------
+TRAIL_LENGTH = 6  
+PARTICLE_COUNT = 10  
+PARTICLE_LIFETIME = (12, 24)
+PARTICLE_SPEED = (1.5, 4.0)
+PARTICLE_GRAVITY = 0.15
+MAX_PARTICLES = 200
 
 # --- Colors -------------------------------------------------------------------------
 BLACK = (0, 0, 0)
@@ -61,10 +58,10 @@ MAGENTA = (255, 0, 255)
 PADDLE_COLOR = CYAN
 BALL_COLOR = WHITE
 
-# Brick Color and HP
+# HP -> Brick Color
 BRICK_COLORS = {
     2: ORANGE,
     1: RED,
-    0: GRAY, # Indestructable brick
-    -1: DARK_GRAY,  # Indestructable Level Boundaries
+    0: GRAY,
+    -1: DARK_GRAY,  # wall
 }
